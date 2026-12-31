@@ -311,8 +311,7 @@ jobs:
 
           gh release create $env:RELEASE_TAG $zip $sig `
             --title "Development $env:RELEASE_TAG" `
-            --notes "Automated development build $env:RELEASE_TAG" `
-            --prerelease
+            --notes "Automated development build $env:RELEASE_TAG" 
 
           if ($LASTEXITCODE -ne 0) {
             throw "gh release create failed with exit code $LASTEXITCODE"
