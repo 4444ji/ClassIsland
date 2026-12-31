@@ -1,0 +1,198 @@
+
+name: Development Release
+
+on:
+  push:
+    branches:
+      - my-classisland
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency:
+  group: dev-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build Windows x64 and publish
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.100
+
+      - name: Configure GitHub NuGet source
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          dotnet nuget add source `
+            "https://nuget.pkg.github.com/ClassIsland/index.json" `
+            --name github `
+            --username ClassIsland `
+            --password $env:GH_PACKAGES_TOKEN `
+            --store-password-in-clear-text
+
+      - name: Generate release version
+        id: version
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $tz = [TimeZoneInfo]::FindSystemTimeZoneById("Tokyo Standard Time")
+          $now = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $tz)
+
+          $date = $now.ToString(
+            "yy.MM.dd",
+            [Globalization.CultureInfo]::InvariantCulture
+          )
+
+          # Internal numeric version for MSBuild.
+          $appVersion = $now.ToString(
+            "yy.M.d",
+            [Globalization.CultureInfo]::InvariantCulture
+          ) + ".0"
+
+          $sha = "${{ github.sha }}".Substring(0, 7)
+          $tag = "$date-aris-beta-$sha"
+
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "app_version=$appVersion" >> $env:GITHUB_OUTPUT
+
+          Write-Host "Release tag: $tag"
+          Write-Host "Internal app version: $appVersion"
+
+      - name: Build application
+        shell: pwsh
+        env:
+          buildType: selfContained
+          package: folder
+          arch: x64
+          osName: windows
+          buildName: appBase
+          appVersion: ${{ steps.version.outputs.app_version }}
+          is_release: "false"
+          ApiSigningKey: ""
+          ApiSigningKeyPs: ""
+        run: |
+          pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass `
+            -File ./build.ps1 PublishApp
+
+     
+      - name: Verify application artifact
+        shell: pwsh
+        run: |
+          $path = "./out/out_appBase_windows_x64_selfContained_folder.zip"
+
+          if (!(Test-Path $path)) {
+            throw "Application artifact not found: $path"
+          }
+
+          Get-Item $path | Format-List Name, Length
+
+      - name: Build launcher
+        shell: pwsh
+        env:
+          buildType: aot
+          package: singleFile
+          arch: x64
+          osName: windows
+          buildName: launcher
+          appVersion: ${{ steps.version.outputs.app_version }}
+          is_release: "false"
+          ApiSigningKey: ""
+          ApiSigningKeyPs: ""
+        run: |
+          pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass `
+            -File ./build.ps1 PublishLauncher
+
+      - name: Verify launcher artifact
+        shell: pwsh
+        run: |
+          $path = "./out/out_launcher_windows_x64_aot_singleFile.zip"
+
+          if (!(Test-Path $path)) {
+            throw "Launcher artifact not found: $path"
+          }
+
+          Get-Item $path | Format-List Name, Length
+
+      - name: Assemble portable package
+        shell: pwsh
+        env:
+          APP_PACKAGE_VERSION: ${{ steps.version.outputs.app_version }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $appZip = "./out/out_appBase_windows_x64_selfContained_folder.zip"
+          $launcherZip = "./out/out_launcher_windows_x64_aot_singleFile.zip"
+
+          if (!(Test-Path $appZip)) {
+            throw "Application ZIP is missing."
+          }
+
+          if (!(Test-Path $launcherZip)) {
+            throw "Launcher ZIP is missing."
+          }
+
+          $packageRoot = Join-Path $PWD "out_package/pack"
+          $appRoot = Join-Path $packageRoot "app-$env:APP_PACKAGE_VERSION-0"
+          $dataRoot = Join-Path $packageRoot "data"
+
+          New-Item -ItemType Directory -Force -Path $appRoot | Out-Null
+          New-Item -ItemType Directory -Force -Path $dataRoot | Out-Null
+
+          Expand-Archive -LiteralPath $appZip -DestinationPath $appRoot -Force
+          Expand-Archive -LiteralPath $launcherZip -DestinationPath $packageRoot -Force
+
+          Set-Content -Path (Join-Path $packageRoot "PackageType") `
+            -Value "folder" -NoNewline -Encoding ascii
+
+          Set-Content -Path (Join-Path $appRoot "PackageType") `
+            -Value "folder" -NoNewline -Encoding ascii
+
+          New-Item -ItemType File -Force `
+            -Path (Join-Path $dataRoot ".keep") | Out-Null
+
+          $output = "./out_package/ClassIsland_windows_x64_selfContained_folder.zip"
+
+          Compress-Archive `
+            -Path (Join-Path $packageRoot "*") `
+            -DestinationPath $output `
+            -CompressionLevel Optimal `
+            -Force
+
+          if (!(Test-Path $output)) {
+            throw "Final package was not created."
+          }
+
+          Get-Item $output | Format-List Name, Length
+
+      - name: Publish GitHub Pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ClassIsland ${{ steps.version.outputs.tag }}
+          prerelease: true
+          draft: false
+          make_latest: false
+          generate_release_notes: true
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: |
+            out_package/ClassIsland_windows_x64_selfContained_folder.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
