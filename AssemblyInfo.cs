@@ -6,7 +6,7 @@ using ClassIsland;
 [assembly: AssemblyVersion("0.0.0.0")]
 [assembly: AssemblyInformationalVersion("NIXBUILD+NIXBUILD_LONG_HASH")]
 #else
-[assembly: AssemblyVersion(GitInfo.Tag)]
+[assembly: AssemblyVersion("27.1.0.0")]
 [assembly: AssemblyInformationalVersion($"{GitInfo.Tag}+{GitInfo.CommitHash}")]
 #endif
 
@@ -18,4 +18,3 @@ using ClassIsland;
 #if Platforms_MacOs
 [assembly:SupportedOSPlatform("macos")]
 #endif
- 
