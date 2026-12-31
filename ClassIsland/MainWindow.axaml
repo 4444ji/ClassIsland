@@ -104,6 +104,7 @@
             <NativeMenuItem Header="换课…" Click="MenuItemClassSwap_OnClick"
                             ci:NativeMenuItemAssist.IconSource="{ci:FluentIconSource &#xE15F;}">
             </NativeMenuItem>
+            <NativeMenuItem Header="随机学号…" Click="MenuItemRandomNumber_OnClick"/>
             <NativeMenuItemSeparator/>
             <NativeMenuItem Header="编辑主界面…" Click="NativeMenuItemEnterEditMode_OnClick" 
                             ci:NativeMenuItemAssist.IconSource="{ci:FluentIconSource &#xE7C9;}"/>

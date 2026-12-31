@@ -1138,6 +1138,19 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
         App.GetService<SettingsWindowNew>().Open("about");
     }
 
+    private RandomNumberWindow? _randomNumberWindow;
+
+    private void MenuItemRandomNumber_OnClick(object? sender, EventArgs e)
+    {
+        if (_randomNumberWindow == null)
+        {
+            _randomNumberWindow = new RandomNumberWindow();
+            _randomNumberWindow.Closed += (_, _) => _randomNumberWindow = null;
+        }
+        _randomNumberWindow.Show();
+        _randomNumberWindow.Activate();
+    }
+
     private void MenuItemDebugWelcomeWindow_OnClick(object sender, RoutedEventArgs e)
     {
         // var ww = new WelcomeWindow();

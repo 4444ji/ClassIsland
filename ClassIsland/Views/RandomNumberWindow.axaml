@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ClassIsland.Views.RandomNumberWindow"
+        Title="随机学号"
+        Width="320" SizeToContent="Height" CanResize="False">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="起始学号" />
+        <NumericUpDown x:Name="FirstBox" Minimum="1" Maximum="999" Value="1" FormatString="0" />
+        <TextBlock Text="结束学号" />
+        <NumericUpDown x:Name="LastBox" Minimum="1" Maximum="999" Value="45" FormatString="0" />
+        <TextBlock x:Name="ResultText" Text="?" FontSize="64" HorizontalAlignment="Center" />
+        <TextBlock x:Name="StatusText" HorizontalAlignment="Center" />
+        <Button x:Name="PickButton" Content="抽取" Click="Pick_OnClick" HorizontalAlignment="Stretch" />
+        <Button Content="重置" Click="Reset_OnClick" HorizontalAlignment="Stretch" />
+    </StackPanel>
+</Window>
