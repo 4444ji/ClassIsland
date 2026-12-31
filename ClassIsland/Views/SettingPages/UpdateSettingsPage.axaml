@@ -129,7 +129,7 @@
                         </Binding>
                     </TextBlock.IsVisible>
                     <Run Text="发现新版本："/>
-                    <Run Text="{Binding ViewModel.UpdateService.DistributionInfo.Version, Mode=OneWay}" />
+                    <Run Text="{Binding ViewModel.UpdateService.CurrentWorkingMessage, Mode=OneWay}" />
                 </TextBlock>
             </Grid>
             <controls:InfoBar Severity="Error" Title="更新时发生错误，请检查您的网络连接并重试。"
