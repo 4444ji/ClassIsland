@@ -53,7 +53,7 @@ fnAnCXJk22FKwHd8aAZnnpHxiKkK42vNpWhwAiD1vhpBAgMBAAE=
     private const string PendingFileName = "update_pending.json";
     private const string DoneFileName = "update_done.json";
 
-    private static string UpdateCachePath => Path.Combine(CommonDirectories.AppCacheFolderPath, "Update");
+    internal static string UpdateCachePath { get; } = Path.Combine(CommonDirectories.AppCacheFolderPath, "Update");
     public static string UpdateTempPath => Path.Combine(CommonDirectories.AppTempFolderPath, "Updating");
     private static string UpdateZipPath => Path.Combine(UpdateCachePath, "update.zip");
     private static string UpdateSigPath => Path.Combine(UpdateCachePath, "update.zip.sig");
@@ -443,6 +443,32 @@ fnAnCXJk22FKwHd8aAZnnpHxiKkK42vNpWhwAiD1vhpBAgMBAAE=
         Settings.LastUpdateStatus = UpdateStatus.UpToDate;
         try { Directory.Delete(UpdateCachePath, true); } catch { }
         await Task.CompletedTask;
+    }
+    public static void RemoveUpdateTemporary(string target)
+    {
+        if (File.Exists(target))
+        {
+            try
+            {
+                File.Delete(target);
+            }
+            catch
+            {
+                // ignored
+            }
+        }
+
+        try
+        {
+            if (Directory.Exists(UpdateTempPath))
+            {
+                Directory.Delete(UpdateTempPath, true);
+            }
+        }
+        catch
+        {
+            // ignored
+        }
     }
 
     public async Task RemoveDownloadedFiles(bool isCancel)
