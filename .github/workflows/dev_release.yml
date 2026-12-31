@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build-and-release:
+    if: github.ref == 'refs/heads/my-classisland'
     name: Build Windows x64 and publish
     runs-on: windows-2022
 
@@ -50,7 +51,8 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $tz = [TimeZoneInfo]::FindSystemTimeZoneById("Tokyo Standard Time")
+          # China Standard Time (UTC+8).
+          $tz = [TimeZoneInfo]::FindSystemTimeZoneById("China Standard Time")
           $now = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $tz)
 
           $date = $now.ToString(
@@ -89,10 +91,10 @@ jobs:
           pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass `
             -File ./build.ps1 PublishApp
 
-     
       - name: Verify application artifact
         shell: pwsh
         run: |
+          $ErrorActionPreference = "Stop"
           $path = "./out/out_appBase_windows_x64_selfContained_folder.zip"
 
           if (!(Test-Path $path)) {
@@ -120,6 +122,7 @@ jobs:
       - name: Verify launcher artifact
         shell: pwsh
         run: |
+          $ErrorActionPreference = "Stop"
           $path = "./out/out_launcher_windows_x64_aot_singleFile.zip"
 
           if (!(Test-Path $path)) {
@@ -179,20 +182,45 @@ jobs:
 
           Get-Item $output | Format-List Name, Length
 
-      - name: Publish GitHub Pre-release
-        uses: softprops/action-gh-release@v2
+      - name: Upload build artifact for testing
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: ClassIsland ${{ steps.version.outputs.tag }}
-          prerelease: true
-          draft: false
-          make_latest: false
-          generate_release_notes: true
-          overwrite_files: true
-          fail_on_unmatched_files: true
-          files: |
-            out_package/ClassIsland_windows_x64_selfContained_folder.zip
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: ClassIsland-Windows-x64-Test
+          path: out_package/ClassIsland_windows_x64_selfContained_folder.zip
+          if-no-files-found: error
+          retention-days: 7
 
+      - name: Create and push Git tag
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          $existingTag = git ls-remote --tags origin "refs/tags/$env:RELEASE_TAG"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to check remote Git tags."
+          }
+
+          if ($existingTag) {
+            throw "Tag already exists: $env:RELEASE_TAG"
+          }
+
+          git tag -a $env:RELEASE_TAG `
+            -m "Development release $env:RELEASE_TAG"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to create Git tag."
+          }
+
+          git push origin "refs/tags/$env:RELEASE_TAG"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to push Git tag."
+          }
+
+          Write-Host "Created and pushed tag: $env:RELEASE_TAG"
