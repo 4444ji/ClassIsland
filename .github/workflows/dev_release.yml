@@ -290,3 +290,32 @@ jobs:
           }
 
           Write-Host "Created and pushed tag: $env:RELEASE_TAG"
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $zip = "./out_package/ClassIsland_windows_x64_selfContained_folder.zip"
+          $sig = "$zip.sig"
+
+          if (!(Test-Path $zip)) { throw "ZIP not found: $zip" }
+          if (!(Test-Path $sig)) { throw "Signature not found: $sig" }
+
+          if (!(Get-Command gh -ErrorAction SilentlyContinue)) {
+            throw "gh CLI not found on runner."
+          }
+
+          gh release create $env:RELEASE_TAG $zip $sig `
+            --title "Development $env:RELEASE_TAG" `
+            --notes "Automated development build $env:RELEASE_TAG" `
+            --prerelease
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "gh release create failed with exit code $LASTEXITCODE"
+          }
+
+          Write-Host "Release created: $env:RELEASE_TAG"
