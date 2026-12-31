@@ -1,4 +1,4 @@
-﻿<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.GeneralSettingsPage"
+<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.GeneralSettingsPage"
       xmlns="https://github.com/avaloniaui"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -72,6 +72,25 @@
                 </controls3:SettingsExpander.IsVisible>
                 <controls3:SettingsExpander.Footer>
                     <ToggleSwitch IsChecked="{Binding IsUrlSchemeRegistered, Source={x:Static abstraction:PlatformServices.DesktopService}, Mode=TwoWay}"/>
+                </controls3:SettingsExpander.Footer>
+            </controls3:SettingsExpander>
+            <!-- 本地设置密码 -->
+            <controls3:SettingsExpander IconSource="{ci:FluentIconSource &#xE72E;}"
+                                        Header="本地设置密码"
+                                        Description="启用后，每次从关闭状态打开应用设置时都需要先验证此密码。密码使用 Argon2id 哈希，校验记录与事务锚点保存在系统安全存储中。此保护不替代原有的集控管理授权。">
+                <controls3:SettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock x:Name="TextBlockSettingsPasswordStatus"
+                                   VerticalAlignment="Center"
+                                   Opacity="0.8"/>
+                        <Button x:Name="ButtonSettingsPasswordManage"
+                                Content="设置密码"
+                                Click="ButtonSettingsPasswordManage_OnClick"/>
+                        <Button x:Name="ButtonSettingsPasswordRemove"
+                                Content="移除密码"
+                                IsVisible="False"
+                                Click="ButtonSettingsPasswordRemove_OnClick"/>
+                    </StackPanel>
                 </controls3:SettingsExpander.Footer>
             </controls3:SettingsExpander>
             <!--  学期开始时间  -->

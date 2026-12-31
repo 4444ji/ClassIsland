@@ -42,4 +42,9 @@ public static class PlatformServices
     /// 平台文件选取服务
     /// </summary>
     public static IPlatformFilePickerService FilePickerService { get; internal set; } = new AvaloniaDefaultPlatformFilePickerService();
+
+    /// <summary>
+    /// 平台设置安全存储服务，用于保护本地设置密码的校验记录与事务锚点。
+    /// </summary>
+    public static ISettingsSecretStore SettingsSecretStore { get; internal set; } = new SettingsSecretStoreStub();
 }

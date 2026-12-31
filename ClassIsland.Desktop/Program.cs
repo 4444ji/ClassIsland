@@ -1,4 +1,4 @@
-﻿#if Platforms_Windows
+#if Platforms_Windows
 using ClassIsland.Platform.Windows;
 using ClassIsland.Platform.Windows.Helpers;
 using ClassIsland.Platform.Windows.Services;
@@ -156,6 +156,7 @@ class Program
         PlatformServices.DesktopService = new DesktopService();
         PlatformServices.SystemEventsService = new SystemEventsService();
         PlatformServices.DesktopToastService = new DesktopToastService();
+        PlatformServices.SettingsSecretStore = new WindowsSettingsSecretStore();
         postInitCallback = () =>
         {
             AppBase.Current.AppStarted += (sender, args) =>
@@ -171,6 +172,7 @@ class Program
         PlatformServices.DesktopService = new DesktopService();
         var desktopToastService = new DesktopToastService();
         PlatformServices.DesktopToastService = desktopToastService;
+        PlatformServices.SettingsSecretStore = new SecretServiceSettingsSecretStore();
         postInitCallback = async void () =>
         {
             windowPlatformService.PostInit();
@@ -182,6 +184,7 @@ class Program
         PlatformServices.WindowPlatformService = service;
         PlatformServices.LocationService = new LocationService();
         PlatformServices.DesktopToastService = new DesktopToastService();
+        PlatformServices.SettingsSecretStore = new KeychainSettingsSecretStore();
         postInitCallback = () =>
         {
             service.PostInit();

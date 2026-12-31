@@ -91,6 +91,9 @@ public partial class App
         services.AddSingleton<IProfileAnalyzeService, ProfileAnalyzeService>();
         services.AddSingleton<IIpcService, IpcService>();
         services.AddSingleton<IAuthorizeService, AuthorizeService>();
+        services.AddSingleton<ISettingsSecretStore>(PlatformServices.SettingsSecretStore);
+        services.AddSingleton<SettingsPasswordHasher>();
+        services.AddSingleton<ISettingsSecurityService, SettingsSecurityService>();
         services.AddSingleton<UriTriggerHandlerService>();
         services.AddSingleton<SignalTriggerHandlerService>();
         services.AddSingleton<TrayMenuTriggerHandlerService>();

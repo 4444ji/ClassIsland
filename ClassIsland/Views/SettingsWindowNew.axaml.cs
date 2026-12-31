@@ -79,6 +79,10 @@ public partial class SettingsWindowNew : MyWindow, INavigationPageFactory
 
     public SettingsService SettingsService { get; }
 
+    private readonly ISettingsSecurityService _settingsSecurityService;
+
+    private readonly SemaphoreSlim _openAuthorizationGate = new(1, 1);
+
     public static readonly string StartupSettingsPage = "general";
 
     private IComponentsService ComponentsService { get; }
@@ -103,7 +107,7 @@ public partial class SettingsWindowNew : MyWindow, INavigationPageFactory
     public SettingsWindowNew(IManagementService managementService, IHangService hangService,
         ILogger<SettingsWindowNew> logger, DiagnosticService diagnosticService, SettingsService settingsService,
         IComponentsService componentsService, IUriNavigationService uriNavigationService,
-        ITutorialService tutorialService)
+        ITutorialService tutorialService, ISettingsSecurityService settingsSecurityService)
     {
         Logger = logger;
         DataContext = this;
@@ -113,6 +117,7 @@ public partial class SettingsWindowNew : MyWindow, INavigationPageFactory
         DiagnosticService = diagnosticService;
         HangService = hangService;
         SettingsService = settingsService;
+        _settingsSecurityService = settingsSecurityService;
         SettingsService.Settings.PropertyChanged += SettingsOnPropertyChanged;
         InitializeComponent();
         // SplashScreen = new EmptySplashScreen();
@@ -457,34 +462,128 @@ public partial class SettingsWindowNew : MyWindow, INavigationPageFactory
 
     public async void Open()
     {
-        if (!IsOpened)
-        {
-            if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.EditSettingsAuthorizeLevel))
-            {
-                return;
-            }
-            SentrySdk.Metrics.EmitCounter("views.SettingsWindow.open", 1);
-            IsOpened = true;
-            Show();
-        }
-        else
-        {
-            if (WindowState == WindowState.Minimized)
-            {
-                WindowState = WindowState.Normal;
-            }
-
-            Activate();
-        }
-        TutorialService.PushToNextSentence("classisland.getStarted.welcome/systems");
+        await OpenAsync(null, null, null);
     }
 
     public async void Open(string key, Uri? uri = null)
     {
         var page = SettingsWindowRegistryService.Registered.FirstOrDefault(x => x.Id == key) ?? ViewModel.SelectedPageInfo;
-        LaunchSettingsPage = key;
-        await CoreNavigate(page, uri);
-        Open();
+        await OpenAsync(page, uri, key);
+    }
+
+    private async Task OpenAsync(SettingsPageInfo? page, Uri? uri, string? launchPageKey)
+    {
+        await _openAuthorizationGate.WaitAsync();
+        try
+        {
+            if (!IsOpened)
+            {
+                if (!await AuthorizeSettingsAccessAsync())
+                {
+                    return;
+                }
+
+                SentrySdk.Metrics.EmitCounter("views.SettingsWindow.open", 1);
+                IsOpened = true;
+                if (launchPageKey != null)
+                {
+                    LaunchSettingsPage = launchPageKey;
+                }
+
+                // 必须先完成本地密码验证和原有管理授权，才能导航到目标设置页面或显示窗口。
+                if (page != null)
+                {
+                    await CoreNavigate(page, uri);
+                }
+
+                Show();
+            }
+            else
+            {
+                if (launchPageKey != null)
+                {
+                    LaunchSettingsPage = launchPageKey;
+                }
+
+                if (page != null)
+                {
+                    await CoreNavigate(page, uri);
+                }
+
+                if (WindowState == WindowState.Minimized)
+                {
+                    WindowState = WindowState.Normal;
+                }
+
+                Activate();
+            }
+
+            TutorialService.PushToNextSentence("classisland.getStarted.welcome/systems");
+        }
+        finally
+        {
+            _openAuthorizationGate.Release();
+        }
+    }
+
+    private async Task<bool> AuthorizeSettingsAccessAsync()
+    {
+        SettingsSecurityStatus securityStatus;
+        try
+        {
+            securityStatus = await _settingsSecurityService.GetStatusAsync();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "读取本地设置密码保护状态失败。");
+            await CommonTaskDialogs.ShowDialog(
+                "无法打开设置",
+                "验证本地设置密码时发生异常，为避免绕过密码保护，已拒绝访问设置。",
+                AppBase.Current.GetRootWindow());
+            return false;
+        }
+
+        if (securityStatus.State == SettingsSecurityState.Disabled)
+        {
+            // 尚未设置本地密码时必须先创建，不能通过取消或关闭对话框进入设置。
+            var setupDialog = new SettingsPasswordDialog(_settingsSecurityService, SettingsPasswordDialogMode.Create);
+            await setupDialog.ShowDialog(AppBase.Current.GetRootWindow());
+            if (!setupDialog.DialogResult)
+            {
+                Logger.LogInformation("尚未创建本地设置密码，已阻止打开设置窗口。");
+                return false;
+            }
+        }
+        else if (securityStatus.State == SettingsSecurityState.Enabled)
+        {
+            var dialog = new SettingsPasswordDialog(_settingsSecurityService, SettingsPasswordDialogMode.Verify);
+            await dialog.ShowDialog(AppBase.Current.GetRootWindow());
+            if (!dialog.DialogResult)
+            {
+                Logger.LogInformation("本地设置密码验证未通过或已取消，已阻止打开设置窗口。");
+                return false;
+            }
+        }
+        else
+        {
+            Logger.LogWarning(
+                "本地设置密码保护状态异常（{State}）：{Message}",
+                securityStatus.State,
+                securityStatus.ErrorMessage);
+            await CommonTaskDialogs.ShowDialog(
+                "无法打开设置",
+                securityStatus.ErrorMessage ?? "无法确认本地设置密码的保护状态，已拒绝访问设置。",
+                AppBase.Current.GetRootWindow());
+            return false;
+        }
+
+        // 原有的集控管理授权仍然保留，不能被本地设置密码替代或绕过。
+        if (!await ManagementService.AuthorizeByLevel(ManagementService.CredentialConfig.EditSettingsAuthorizeLevel))
+        {
+            return false;
+        }
+
+        return true;
     }
 
     public void OpenUri(Uri uri)
