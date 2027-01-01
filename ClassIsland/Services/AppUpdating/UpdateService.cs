@@ -172,13 +172,47 @@ fnAnCXJk22FKwHd8aAZnnpHxiKkK42vNpWhwAiD1vhpBAgMBAAE=
         Logger = logger;
     }
 
-    private static string GetCurrentVersionWithoutMetadata()
+    private static string GetCurrentInformationalVersion()
     {
-        var ver = Assembly.GetExecutingAssembly()
+        return Assembly.GetExecutingAssembly()
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
             ?? AppBase.AppVersion;
+    }
+
+    private static string GetCurrentVersionWithoutMetadata()
+    {
+        var ver = GetCurrentInformationalVersion();
         var plus = ver.IndexOf('+');
         return plus >= 0 ? ver[..plus] : ver;
+    }
+
+    private static bool IsCurrentRelease(string tagName)
+    {
+        var tag = tagName.Trim();
+        if (string.Equals(GetCurrentVersionWithoutMetadata(), tag, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        var informational = GetCurrentInformationalVersion();
+        var plus = informational.IndexOf('+');
+        if (plus < 0 || plus + 1 >= informational.Length)
+        {
+            return false;
+        }
+
+        var commitHash = informational[(plus + 1)..].Trim();
+        var separator = tag.LastIndexOf('-');
+        if (separator < 0 || separator + 1 >= tag.Length)
+        {
+            return false;
+        }
+
+        // 开发版标签形如 27.01.01-aris-beta-5420b29，末段为构建提交的短哈希。
+        var tagCommit = tag[(separator + 1)..];
+        return tagCommit.Length >= 7 &&
+               commitHash.Length >= tagCommit.Length &&
+               commitHash.StartsWith(tagCommit, StringComparison.OrdinalIgnoreCase);
     }
 
     public async Task<bool> AppStartup()
@@ -348,7 +382,7 @@ fnAnCXJk22FKwHd8aAZnnpHxiKkK42vNpWhwAiD1vhpBAgMBAAE=
             ChangeLog = body;
 
             var current = GetCurrentVersionWithoutMetadata();
-            if (!isForce && string.Equals(current, tagName, StringComparison.OrdinalIgnoreCase))
+            if (!isForce && IsCurrentRelease(tagName))
             {
                 Settings.LastUpdateStatus = UpdateStatus.UpToDate;
                 return;

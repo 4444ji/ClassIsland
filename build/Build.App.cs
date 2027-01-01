@@ -87,6 +87,7 @@ partial class Build
                 .SetProperty("ClassIsland_PlatformTarget", Arch)
                 .SetProperty("SelfContained", isSelfContained)
                 .SetProperty("ClassIsland_SelfContained", isSelfContained)
+                .SetProperty("ClassIslandVersion", AppVersion ?? "")
                 .SetProperty("PublishDir", Package == "pkg" ? AppOutputPath : AppPublishPath)
                 .SetProperty("DebUOSOutputFilePath", AppOutputPath / PublishArtifactName + ".deb")
                 .SetProperty("UOSDebVersion", AppVersion)

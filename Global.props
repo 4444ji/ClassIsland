@@ -80,4 +80,26 @@
         <DefineConstants>$(DefineConstants);NIX</DefineConstants>
 		<GitVersion_UpdateAssemblyInfo>false</GitVersion_UpdateAssemblyInfo>
     </PropertyGroup>
+	<!-- 产品版本号统一由 CI 的 appVersion 传入；本地构建时使用固定回退值。 -->
+	<PropertyGroup>
+		<ClassIslandVersion Condition="'$(ClassIslandVersion)' == ''">27.1.0.0</ClassIslandVersion>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(NIX)' != 'true'">
+		<Compile Include="$(IntermediateOutputPath)ClassIsland.BuildVersion.g.cs" />
+	</ItemGroup>
+	<Target Name="GenerateClassIslandBuildVersion"
+			BeforeTargets="CoreCompile"
+			Condition="'$(NIX)' != 'true'">
+		<ItemGroup>
+			<_ClassIslandBuildVersionLines Include="// &lt;auto-generated/&gt;" />
+			<_ClassIslandBuildVersionLines Include="[assembly: System.Reflection.AssemblyVersion(&quot;$(ClassIslandVersion)&quot;)]" />
+			<_ClassIslandBuildVersionLines Include="[assembly: System.Reflection.AssemblyFileVersion(&quot;$(ClassIslandVersion)&quot;)]" />
+			<_ClassIslandBuildVersionLines Include="[assembly: System.Reflection.AssemblyInformationalVersion(&quot;$(ClassIslandVersion)+$(GitCommitHash)&quot;)]" />
+		</ItemGroup>
+		<WriteLinesToFile
+			File="$(IntermediateOutputPath)ClassIsland.BuildVersion.g.cs"
+			Lines="@(_ClassIslandBuildVersionLines)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+	</Target>
 </Project>
