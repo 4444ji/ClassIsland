@@ -32,7 +32,7 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 >
 > 本分支相对上游 `master` 新增和修改的代码主要由 **AI 编程助手生成**，再由仓库维护者审核后提交。AI 生成内容可能存在错误、遗漏或兼容性问题，请勿将其视为官方实现或经过完整验证的稳定版本。
 >
-> 使用前请自行备份 `data`、`Settings.json`、`Profiles` 等用户数据。遇到问题时请勿向 ClassIsland 官方反馈，而应向本分支维护者反馈。
+> 使用前请自行备份 `data`、`Settings.json`、`Profiles` 等用户数据。遇到问题时请勿向 ClassIsland 官方反馈，而应向本分支维护者 [4444ji](https://github.com/4444ji) 反馈。
 
 > [!NOTE]
 > README 顶部的 Stars、Release、下载量、仓库大小、语言统计、Issues 徽章，以及“开始使用”“获取帮助”“开发”“Stars 历史”中的相关链接均统计或指向**本 fork**，不再追踪上游仓库。上游官方的文档、软件截图、贡献者名单、赞助商与代码签名声明仅作为原版参考和署名保留，不代表本分支获得上游官方背书。
@@ -188,10 +188,16 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
 
 上游原版的项目结构说明可参考 [上游 DeepWiki](https://deepwiki.com/ClassIsland/ClassIsland)（可能未包含本分支的 AI 改动）。
 
-## 致谢（沿用上游原版）
+## 致谢
+
+### 本分支维护者
+
+- [**4444ji**](https://github.com/4444ji)：本 fork 的创建者与维护者，负责提出需求、设计功能方向、审核并测试 AI 编程助手生成的改动、维护发布流程和处理分支问题反馈。该身份仅针对 `my-classisland` 分支，不代表上游 ClassIsland 官方贡献者或官方背书。
+
+### 上游原版致谢（沿用上游）
 
 > [!NOTE]
-> 本节及下方的贡献者名单、赞助商、代码签名策略和许可证说明沿用上游 ClassIsland 项目。名单中的贡献者、赞助商和签名机构支持的是上游原版，**不表示他们参与、赞助或背书本 AI 修改分支**。贡献者链接指向其在上游仓库的提交记录；本分支新增改动的责任由本分支维护者承担。
+> 以下上游原版的贡献者名单、赞助商、代码签名策略和许可证说明沿用上游 ClassIsland 项目。名单中的贡献者、赞助商和签名机构支持的是上游原版，**不表示他们参与、赞助或背书本 AI 修改分支**。贡献者链接指向其在上游仓库的提交记录；本分支新增改动的责任由本分支维护者承担。
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-53-orange.svg?style=flat-square)](#contributors-)
