@@ -4,31 +4,24 @@
 
 # <image src="ClassIsland/Assets/AppLogo_AppLogo.svg" height="28" width="28"/> ClassIsland
 
-<!-- ![软件截图 - 主界面](https://github.com/ClassIsland/ClassIsland/assets/55006226/65e2bdba-be83-444c-b42f-b893aaace9c3) -->
+<!-- 上方 Banner 与下方软件截图来自上游原版项目，仅用于展示 ClassIsland 的基础界面。 -->
 
-![Banner](https://res.classisland.tech/banners/banner-v2-1.webp)
+![Banner（上游原版）](https://res.classisland.tech/banners/banner-v2-1.webp)
 
-[![Stars](https://img.shields.io/github/stars/ClassIsland/ClassIsland?label=Stars)](https://github.com/ClassIsland/ClassIsland)
-[![正式版 Release](https://img.shields.io/github/v/release/ClassIsland/ClassIsland?style=flat-square&color=%233fb950&label=正式版)](https://github.com/ClassIsland/ClassIsland/releases/latest)
-[![测试版 Release](https://img.shields.io/github/v/release/ClassIsland/ClassIsland?include_prereleases&style=flat-square&label=测试版)](https://github.com/ClassIsland/ClassIsland/releases/)
-[![下载量](https://img.shields.io/github/downloads/ClassIsland/ClassIsland/total?style=social&label=下载量&logo=github)](https://github.com/ClassIsland/ClassIsland/releases/latest)<br/>
+[![Stars](https://img.shields.io/github/stars/4444ji/ClassIsland?label=Stars&style=flat-square)](https://github.com/4444ji/ClassIsland/stargazers)
+[![开发版 Release](https://img.shields.io/github/v/release/4444ji/ClassIsland?include_prereleases&style=flat-square&color=%23e3a008&label=%E5%BC%80%E5%8F%91%E7%89%88%20Release)](https://github.com/4444ji/ClassIsland/releases)
+[![下载量](https://img.shields.io/github/downloads/4444ji/ClassIsland/total?style=social&label=%E4%B8%8B%E8%BD%BD%E9%87%8F&logo=github)](https://github.com/4444ji/ClassIsland/releases)<br/>
 ![.NET 版本](https://img.shields.io/badge/.NET-8-512bd4?style=flat-square)
-![GitHub Repo size](https://img.shields.io/github/repo-size/ClassIsland/ClassIsland?style=flat-square&color=3cb371)
-[![GitHub Repo Languages](https://img.shields.io/github/languages/top/ClassIsland/ClassIsland?style=flat-square)](https://github.com/ClassIsland/ClassIsland/search?l=c%23)
-
-<a href="https://trendshift.io/repositories/14441" target="_blank"><img src="https://trendshift.io/api/badge/repositories/14441" alt="ClassIsland%2FClassIsland | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
-<a href="https://hellogithub.com/repository/ClassIsland/ClassIsland" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=fb844b7286244bf8a1d67bfd228a95c7&claim_uid=kZp2qRKGVYrXoTS" alt="Featured | HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+![GitHub Repo size](https://img.shields.io/github/repo-size/4444ji/ClassIsland?style=flat-square&color=3cb371)
+[![GitHub Repo Languages](https://img.shields.io/github/languages/top/4444ji/ClassIsland?style=flat-square)](https://github.com/4444ji/ClassIsland/search?l=c%23)
 
 
 ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显示工具，可以在 Windows PC、Mac 及 Linux 设备屏幕上显示各种信息。<br/>
 本应用的名字灵感源于 iOS 灵动岛（Dynamic Island）功能。
 
-#### 💬[ClassIsland QQ 频道](https://pd.qq.com/s/grr6qwqwj) | [ClassIsland QQ 群组 1 群](https://qm.qq.com/q/4NsDQKiAuQ) | [2 群](https://qm.qq.com/q/MhWCvrk7mu)
+#### [📦 本分支 Releases](https://github.com/4444ji/ClassIsland/releases) | [🐛 本分支 Issues](https://github.com/4444ji/ClassIsland/issues) | [📚 上游帮助文档（原版功能参考）](https://docs.classisland.tech)
 
-#### [🌐 官方网站](https://classisland.tech/) | [🚀 软件下载](https://classisland.tech/download) | [📚 项目文档](https://docs.classisland.tech) | [🗳 功能投票](https://github.com/ClassIsland/voting/discussions?discussions_q=is%3Aopen+sort%3Atop)
-
-###### [观看介绍视频，快速了解突破创新 →](https://www.bilibili.com/video/BV12fFoefEGn/)
+本项目基于 [上游 ClassIsland 项目](https://github.com/ClassIsland/ClassIsland) 修改。上方徽章及本页的下载、反馈、开发状态和 Star 历史均指向 **本 fork `4444ji/ClassIsland`**；原版官网、QQ 频道/群组等上游社区渠道仅面向上游原版。
 
 </div>
 
@@ -40,6 +33,9 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 > 本分支相对上游 `master` 新增和修改的代码主要由 **AI 编程助手生成**，再由仓库维护者审核后提交。AI 生成内容可能存在错误、遗漏或兼容性问题，请勿将其视为官方实现或经过完整验证的稳定版本。
 >
 > 使用前请自行备份 `data`、`Settings.json`、`Profiles` 等用户数据。遇到问题时请勿向 ClassIsland 官方反馈，而应向本分支维护者反馈。
+
+> [!NOTE]
+> README 顶部的 Stars、Release、下载量、仓库大小、语言统计、Issues 徽章，以及“开始使用”“获取帮助”“开发”“Stars 历史”中的相关链接均统计或指向**本 fork**，不再追踪上游仓库。上游官方的文档、软件截图、贡献者名单、赞助商与代码签名声明仅作为原版参考和署名保留，不代表本分支获得上游官方背书。
 
 ### 相对上游的主要改动
 
@@ -57,6 +53,8 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 > [!TIP]
 >
 > 您可以点击查看 [ClassIsland 文档](https://docs.classisland.tech) 了解更多。
+>
+> 以下功能列表沿用上游原版说明，其中文档链接指向上游官方文档；本分支的新增与差异以顶部“相对上游的主要改动”为准。
 
 ### 课表信息显示
 
@@ -94,6 +92,8 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 ## 软件截图
 
 > 背景图片来自 [Pixiv@辰暮 sora](https://pixiv.net/artworks/110847880)
+>
+> 以下截图来自**上游原版 ClassIsland**，仅用于展示基础界面；本分支新增的本地设置密码、随机学号等功能未在截图中体现。
 
 ### 主界面
 
@@ -150,7 +150,7 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
   
 [^1]: 仅适用于 1.7.105.1 及更高版本的 ClassIsland
 
-对于 Windows PC，您需要安装 [.NET 8.0 桌面运行时](https://dotnet.microsoft.com/zh-cn/download/dotnet/thank-you/runtime-desktop-8.0.7-windows-x64-installer)
+对于 Windows PC 上运行上游原版的非自包含构建，需要安装 [.NET 8.0 桌面运行时](https://dotnet.microsoft.com/zh-cn/download/dotnet/thank-you/runtime-desktop-8.0.7-windows-x64-installer)。**本分支通过 GitHub Actions 发布的 Windows x64 开发版为 self-contained 自包含包，无需额外安装 .NET 桌面运行时。**
 
 ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类修改窗口材质的工具）**不兼容**，与这些工具同时使用 ClassIsland 时请将 ClassIsland 添加到这些工具的排除列表中。
 
@@ -162,46 +162,35 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
 > 要在 Linux 中安装并运行本应用，需要 X11 桌面环境，不支持 Wayland。通过 XWayland 运行不属于 ClassIsland 的支持范围，部分功能可能无法正常运行。
 
 
-对于普通用户，可以在以下渠道下载到本软件，请根据自身网络环境选择合适的渠道。
+本分支只通过自己的 GitHub Releases 分发开发版，不通过上游官网分发：
 
-- [**ClassIsland 官网（推荐）**](https://classisland.tech/download)
-- [GitHub Releases](https://github.com/ClassIsland/ClassIsland/releases/)
+- [**本分支 GitHub Releases（推荐）**](https://github.com/4444ji/ClassIsland/releases/)：由 `my-classisland` 分支的 `Development Release` 工作流构建的 Windows x64 自包含开发版。
+- [上游原版 GitHub Releases](https://github.com/ClassIsland/ClassIsland/releases/)：ClassIsland 官方原版，**不包含本分支的 AI 修改**。
 
-## 获取帮助＆加入社区
+## 获取帮助与反馈
 
-您可以访问以下页面来**获取帮助**：
-
-- [ClassIsland 帮助文档](https://docs.classisland.tech/app)
-
-您也可以加入这些社区**寻求帮助**：
-
-[![GitHub Issues](https://img.shields.io/github/issues-search/ClassIsland/ClassIsland?query=is%3Aopen&style=flat-square&logo=github&label=Issues&color=%233fb950)](https://github.com/ClassIsland/ClassIsland/issues)
-[![GitHub Discussions](https://img.shields.io/github/discussions/ClassIsland/ClassIsland?style=flat-square&logo=Github&label=Discussions)](https://github.com/ClassIsland/ClassIsland/discussions)
-[![加入 QQ 频道](https://img.shields.io/badge/QQ_%E9%A2%91%E9%81%93-classisland-%230066cc?style=flat-square&logo=TencentQQ)](https://pd.qq.com/s/scb3wzia)
-[![加入 QQ 群](https://img.shields.io/badge/QQ_%E7%BE%A4_1-958840932-%230066cc?style=flat-square&logo=TencentQQ)](https://qm.qq.com/q/4NsDQKiAuQ)
-[![加入 QQ 群](https://img.shields.io/badge/QQ_%E7%BE%A4_2-769582982-%230066cc?style=flat-square&logo=TencentQQ)](https://qm.qq.com/q/MhWCvrk7mu)
-
-如果您确定您遇到的问题是一个 **Bug**，或者您要提出一项**新的功能**，请[提交 Issue](https://github.com/ClassIsland/ClassIsland/issues/new/choose)。
+- **本分支反馈渠道**：[提交本分支 Issue](https://github.com/4444ji/ClassIsland/issues/new/choose) | [查看本分支 Issues](https://github.com/4444ji/ClassIsland/issues) [![本分支 GitHub Issues](https://img.shields.io/github/issues-search/4444ji/ClassIsland?query=is%3Aopen&style=flat-square&logo=github&label=Issues&color=%233fb950)](https://github.com/4444ji/ClassIsland/issues)
+- **上游原版帮助文档**：[docs.classisland.tech](https://docs.classisland.tech/app)。文档主要描述原版功能，可能未包含或不同于本分支的改动。
+- 提交反馈时请附上版本号（`ProductVersion` 中的提交哈希）、操作步骤和相关日志。AI 生成的修改可能存在问题，请勿将本分支的问题提交给 ClassIsland 官方仓库或上游社区。
 
 ## 开发
 
-![Alt](https://repobeats.axiom.co/api/embed/ca0697cbbfea1d5ab5350fb86d7056e803552b2a.svg "Repobeats analytics image")
+本分支目前只维护 AI 辅助修改的开发线：
 
-本项目目前开发状态：
+| 分支 | 说明 | 构建状态 |
+|------|------|----------|
+| [`my-classisland`](https://github.com/4444ji/ClassIsland/tree/my-classisland) | 个人修改版开发分支，包含 AI 生成的改动；由 `Development Release` 工作流构建并发布自包含开发版 | [![Development Release](https://github.com/4444ji/ClassIsland/actions/workflows/dev_release.yml/badge.svg?branch=my-classisland)](https://github.com/4444ji/ClassIsland/actions/workflows/dev_release.yml) |
 
-| 分支                                                                                      | 开发状态                                                                                   | 状态                                                                                                                                                                                                                                                                                                                                                                                                         |
-|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`master`](https://github.com/ClassIsland/ClassIsland/tree/master)                      | 正在此分支上维护版本 [2.1 - Liliya](https://github.com/ClassIsland/ClassIsland/milestone/10)。    | [![CodeFactor](https://www.codefactor.io/repository/github/classisland/classisland/badge/master)](https://www.codefactor.io/repository/github/classisland/classisland/overview/master)[![Build](https://github.com/ClassIsland/ClassIsland/actions/workflows/build_release.yml/badge.svg?branch=master&style=flat_square)](https://github.com/ClassIsland/ClassIsland/actions/workflows/build_release.yml) |
-| [`misha-alpha`](https://github.com/ClassIsland/ClassIsland/tree/develop/v2/misha-alpha) | 正在此分支上早期开发版本 [2.2 - Misha](https://github.com/ClassIsland/ClassIsland/milestone/11)。   | [![Build](https://github.com/ClassIsland/ClassIsland/actions/workflows/build_release.yml/badge.svg?branch=develop%2Fv2%2Fmisha-alpha)](https://github.com/ClassIsland/ClassIsland/actions/workflows/build_release.yml)                                                                                                                                                                   |
-| [`1.7`](https://github.com/ClassIsland/ClassIsland/tree/1.7)                            | 正在此分支上维护版本 [1.7 - RyouYamada](https://github.com/ClassIsland/ClassIsland/milestone/8)。 | [![Build](https://github.com/ClassIsland/ClassIsland/actions/workflows/build_release.yml/badge.svg?branch=1.7&style=flat_square)](https://github.com/ClassIsland/ClassIsland/actions/workflows/build_release.yml)                                                                                                                                                                                          |
+本地上游开发环境配置可参考上游文档[配置 ClassIsland 本体开发环境](https://docs.classisland.tech/dev/get-started/development.html)（上游通用说明，未包含本分支的版本生成与发布设置）。本分支的版本号、更新校验和发布流程变更见顶部“相对上游的主要改动”。
 
-要在本地编译应用，请参考文档[配置 ClassIsland 本体开发环境](https://docs.classisland.tech/dev/get-started/development.html)。
+欢迎向本分支提交 [Pull Request](https://github.com/4444ji/ClassIsland/pulls) 或 [Issue](https://github.com/4444ji/ClassIsland/issues)。提交前请阅读仓库中的 [贡献指南](CONTRIBUTING.md)；AI 生成的代码必须经过人工审核，并在 Windows 上完成构建和实机测试后再合并。
 
-如果您有意愿为 ClassIsland 做出代码贡献，请先阅读 [贡献指南](CONTRIBUTING.md) 来了解如何为 ClassIsland 做代码贡献。我们欢迎想要为本应用实现新功能或进行改进的同学提交 [Pull Request](https://github.com/ClassIsland/ClassIsland/pulls)。
+上游原版的项目结构说明可参考 [上游 DeepWiki](https://deepwiki.com/ClassIsland/ClassIsland)（可能未包含本分支的 AI 改动）。
 
-您可以参考 [DeepWiki](https://deepwiki.com/ClassIsland/ClassIsland) 来了解项目结构。 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/ClassIsland/ClassIsland)
+## 致谢（沿用上游原版）
 
-## 致谢
+> [!NOTE]
+> 本节及下方的贡献者名单、赞助商、代码签名策略和许可证说明沿用上游 ClassIsland 项目。名单中的贡献者、赞助商和签名机构支持的是上游原版，**不表示他们参与、赞助或背书本 AI 修改分支**。贡献者链接指向其在上游仓库的提交记录；本分支新增改动的责任由本分支维护者承担。
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-53-orange.svg?style=flat-square)](#contributors-)
@@ -302,9 +291,9 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
 
 详细的致谢信息请前往[【应用设置】->【关于 ClassIsland】](classisland://app/settings/about)界面中查看。
 
-## 赞助商 / Sponsors
+## 赞助商 / Sponsors（上游原版）
 
-感谢以下赞助商对本项目的支持。
+以下赞助商信息沿用上游原版 README，感谢上游赞助商对 ClassIsland 原版项目的支持；本分支未获得下列赞助。
 
 <table>
   <tr>
@@ -325,7 +314,10 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
   </tr> 
 </table>
 
-## 代码签名策略 / Code signing policy
+## 代码签名策略 / Code signing policy（上游原版）
+
+> [!IMPORTANT]
+> 以下代码签名策略仅适用于上游官方发布。本分支的 AI 修改开发版由本 fork 的 GitHub Actions 构建，**没有使用 SignPath 的免费代码签名**，也不是上游官方签名版本；本分支的更新包使用自己保管的 RSA 密钥对更新 ZIP 进行签名校验。
 
 - Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).<br/>
   由 [SignPath.io](https://about.signpath.io/) 提供免费代码签名，由 [SignPath Foundation](https://signpath.org/) 提供证书。
@@ -338,8 +330,6 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
 
 ## 许可证
 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FHelloWRC%2FClassIsland.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FHelloWRC%2FClassIsland?ref=badge_shield&style=flat-square)
-
 本项目中的以下项目基于 GNU Lesser General Public License v3.0 获得许可：
 
 - [ClassIsland.PluginSdk](ClassIsland.PluginSdk)
@@ -349,14 +339,14 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
 
 本项目的其余部分（包括但不限于应用本体）基于 [GNU General Public License v3.0](LICENSE.txt) 获得许可。
 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FHelloWRC%2FClassIsland.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FHelloWRC%2FClassIsland?ref=badge_large)
+上述许可证划分沿用上游原版。本分支的 AI 修改同样按这些开源许可证提供，不附带任何担保；FOSSA 报告仅针对上游原项目，因此本分支 README 不再嵌入上游的 FOSSA 状态徽章。
 
 ## Stars 历史
 
-[![Star 历史](https://starchart.cc/ClassIsland/ClassIsland.svg?variant=adaptive)](https://starchart.cc/ClassIsland/ClassIsland)
+[![本分支 Star 历史](https://starchart.cc/4444ji/ClassIsland.svg?variant=adaptive)](https://starchart.cc/4444ji/ClassIsland)
 
 <div align="center">
 
-如果这个项目对您有帮助，请点亮 Star ⭐
+如果这个 AI 修改分支对您有帮助，请点亮本分支仓库的 Star ⭐；原版 ClassIsland 的 Star 请点给[上游项目](https://github.com/ClassIsland/ClassIsland)。
 
 </div>
