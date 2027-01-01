@@ -192,7 +192,19 @@ ClassIsland 与部分窗口美化工具（特别是如 Mica For Everyone 这类�
 
 ### 本分支维护者
 
-- [**4444ji**](https://github.com/4444ji)：本 fork 的创建者与维护者，负责提出需求、设计功能方向、审核并测试 AI 编程助手生成的改动、维护发布流程和处理分支问题反馈。该身份仅针对 `my-classisland` 分支，不代表上游 ClassIsland 官方贡献者或官方背书。
+<table>
+  <tr>
+    <td align="center" valign="top" width="120">
+      <a href="https://github.com/4444ji">
+        <img src="https://avatars.githubusercontent.com/u/175571222?v=4?s=100" width="100px;" alt="4444ji"/>
+        <br/><sub><b>4444ji</b></sub>
+      </a>
+      <br/>🛠️ 本分支维护者
+    </td>
+  </tr>
+</table>
+
+[**4444ji**](https://github.com/4444ji)：本 fork 的创建者与维护者，负责提出需求、设计功能方向、审核并测试 AI 编程助手生成的改动、维护发布流程和处理分支问题反馈。该身份仅针对 `my-classisland` 分支，不代表上游 ClassIsland 官方贡献者或官方背书。
 
 ### 上游原版致谢（沿用上游）
 
