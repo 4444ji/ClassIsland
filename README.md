@@ -32,6 +32,26 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 
 </div>
 
+## ⚠️ AI 修改版声明（非官方）
+
+> [!WARNING]
+> 本仓库的 [`my-classisland`](https://github.com/4444ji/ClassIsland/tree/my-classisland) 分支是**个人维护的非官方修改版**，与 ClassIsland 官方无关。
+>
+> 本分支相对上游 `master` 新增和修改的代码主要由 **AI 编程助手生成**，再由仓库维护者审核后提交。AI 生成内容可能存在错误、遗漏或兼容性问题，请勿将其视为官方实现或经过完整验证的稳定版本。
+>
+> 使用前请自行备份 `data`、`Settings.json`、`Profiles` 等用户数据。遇到问题时请勿向 ClassIsland 官方反馈，而应向本分支维护者反馈。
+
+### 相对上游的主要改动
+
+- **本地设置密码**：使用 Argon2id 哈希校验密码；首次打开设置时强制创建密码，之后每次打开设置先验证密码，再执行原有的集控管理授权。校验记录由平台安全存储保护（Windows DPAPI、macOS Keychain、Linux Secret Service），并带有事务日志与中断恢复；移除密码后设置窗口会关闭。
+- **随机学号**：主菜单新增“随机学号…”，在指定范围内不重复抽取，关闭窗口后保留本轮进度。
+- **更新中心改版（实验性）**：改为从本 fork 的 GitHub Releases 获取更新，使用 SHA-512 与 RSA-PSS 校验更新包签名，并尝试在午休时间由独立的 Updater 程序部署更新。
+- **开发版发布流程**：推送 `my-classisland` 分支会触发 GitHub Actions，构建 Windows x64 自包含包、生成版本号并创建开发版 Release。
+- **版本号**：CI 生成的数值版本写入程序集版本；`ProductVersion` 带有完整 Git 提交哈希，更新检查通过提交哈希识别当前版本。
+
+> [!NOTE]
+> 本分支的自动化构建重点面向 Windows x64。macOS Keychain 和 Linux Secret Service 的实现尚未在对应真实平台上完整验证；自动更新链路也仍处于实验阶段。
+
 ## 功能
 
 > [!TIP]
