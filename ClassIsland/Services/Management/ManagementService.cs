@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Text.Json;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
@@ -14,6 +15,7 @@ using ClassIsland.Shared.Models.Management;
 using ClassIsland.Shared.Protobuf.Enum;
 using ClassIsland.Helpers;
 using ClassIsland.Models.Authorize;
+using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Protobuf.AuditEvent;
 using ClassIsland.Shared.Protobuf.Client;
@@ -106,6 +108,9 @@ public class ManagementService : IManagementService
                 case ManagementServerKind.ManagementServer:
                     Connection = new ManagementServerConnection(Settings, Persist.ClientUniqueId, false);
                     break;
+                case ManagementServerKind.SelfHosted:
+                    Connection = new SelfHostedManagementConnection(Settings, Persist.ClientUniqueId, false);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException("", "无效的集控服务器类型。");
             }
@@ -130,6 +135,33 @@ public class ManagementService : IManagementService
                 Logger.LogInformation("Received DataUpdated command.");
                 _ = ReloadManagementAsync();
             break;
+            case CommandTypes.SendNotification:
+                _ = ShowRemoteNotificationAsync(e.Payload.ToStringUtf8());
+                break;
+        }
+    }
+
+    private async Task ShowRemoteNotificationAsync(string payload)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(payload);
+            var title = document.RootElement.TryGetProperty("title", out var titleElement)
+                ? titleElement.GetString()
+                : null;
+            var body = document.RootElement.TryGetProperty("body", out var bodyElement)
+                ? bodyElement.GetString()
+                : null;
+            if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(body))
+            {
+                return;
+            }
+
+            await PlatformServices.DesktopToastService.ShowToastAsync(title, body);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "无法显示集控服务器发送的通知。");
         }
     }
 
@@ -225,6 +257,10 @@ public class ManagementService : IManagementService
             case ManagementServerKind.ManagementServer:
                 var connection = new ManagementServerConnection(settings, Persist.ClientUniqueId, true);
                 mf = await connection.RegisterAsync();
+                break;
+            case ManagementServerKind.SelfHosted:
+                var selfHostedConnection = new SelfHostedManagementConnection(settings, Persist.ClientUniqueId, true);
+                mf = await selfHostedConnection.RegisterAsync();
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(settings.ManagementServerKind), "无效的服务器类型。");

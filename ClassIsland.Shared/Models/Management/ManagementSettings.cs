@@ -1,4 +1,4 @@
-﻿using ClassIsland.Shared.Enums;
+using ClassIsland.Shared.Enums;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ClassIsland.Shared.Models.Management;
@@ -95,4 +95,19 @@ public class ManagementSettings : ObservableRecipient
             OnPropertyChanged();
         }
     }
+
+    /// <summary>
+    /// 自托管集控服务器地址，仅在 <see cref="ManagementServerKind.SelfHosted"/> 模式下使用。
+    /// </summary>
+    public string SelfHostedServerUrl { get; set; } = "";
+
+    /// <summary>
+    /// 加入自托管集控服务器时使用的一次性加入令牌。
+    /// </summary>
+    public string EnrollmentToken { get; set; } = "";
+
+    /// <summary>
+    /// 加入成功后服务器签发的设备令牌，由客户端自动保存。
+    /// </summary>
+    public string ClientToken { get; set; } = "";
 }

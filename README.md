@@ -44,6 +44,7 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 - **更新中心改版（实验性）**：改为从本 fork 的 GitHub Releases 获取更新，使用 SHA-512 与 RSA-PSS 校验更新包签名，并尝试在午休时间由独立的 Updater 程序部署更新。
 - **开发版发布流程**：推送 `my-classisland` 分支会触发 GitHub Actions，构建 Windows x64 自包含包、生成版本号并创建开发版 Release。
 - **版本号**：CI 生成的数值版本写入程序集版本；`ProductVersion` 带有完整 Git 提交哈希，更新检查通过提交哈希识别当前版本。
+- **自托管集控管理（实验性）**：新增 `ClassIsland.ManagementServer` 服务端和管理后台，支持设备注册、15 秒心跳/在线状态、限制策略、受管 JSON 资源、重载/重启/通知命令与审计；客户端新增 `SelfHosted` 连接模式。详见 [自托管集控说明](ClassIsland.ManagementServer/README.md)。
 
 > [!NOTE]
 > 本分支的自动化构建重点面向 Windows x64。macOS Keychain 和 Linux Secret Service 的实现尚未在对应真实平台上完整验证；自动更新链路也仍处于实验阶段。
@@ -86,7 +87,7 @@ ClassIsland 是一款适用于班级多媒体屏幕的跨平台课表信息显�
 - [x] 丝滑、流畅的过渡动画
 - [x] 自动获取与系统配色搭配的主题色
 - [x] 自动软件更新
-- [ ] [集控管理](https://docs.classisland.tech/management)_（即将发布）_
+- [x] [集控管理（本分支自托管实现）](ClassIsland.ManagementServer/README.md)_（实验性）_
 - [ ] ……
 
 ## 软件截图
